@@ -3,11 +3,11 @@
 <img width="220" height="270" alt="result1" src="https://github.com/user-attachments/assets/1930c2a0-2e14-4237-b3ba-6ba30a3a3759" />
 <img width="200" height="290" alt="crosssection_analysis1" src="https://github.com/user-attachments/assets/fec642ca-fcb9-4151-b8bf-c405d7d7a971" />
 
-A personal project consisting in developing a cycloidal 8 to 1 reducer compatible with a NEMA17 stepper motor with a D-shaft.
+A personal project consisting in developing a cycloidal 8 to 1 reducer compatible with a NEMA17 stepper motor (42shdc3025-24b) with a D-shaft.
 This follows directly my previous project of a robotic arm articulated by servo motors after noting the flaws, design and servos limitations (extreme lateral play and backlash, bad repeatability etc).
 
-Steppers can't generate a high torque, at least not in this context of building a robotic arm, so I need some gear reduction system to multiply the initial torque of 0.4Nm while being compact, having no backlash, high precision and being shock resistant.
-I therefore chose the cycloidal type of reducers with a 8 to 1 reduction ratio, which, if well-designed enough, satisfies all my requirements and would give a torque of 3.2Nm (probably less because of friction...).
+Steppers can't generate a high torque, at least not in this context of building a robotic arm, so I need some gear reduction system to multiply the initial rated torque of 0.32Nm while being compact, having no backlash, high precision and being shock resistant.
+I therefore chose the cycloidal type of reducers with a 8 to 1 reduction ratio, which, if well-designed enough, satisfies all my requirements and would give a rated torque of 2.56Nm.
 I also have to track the orientation of the output shaft with a magnetic encoder (AS5600) and communicate this angle to a PID closed loop control. 
 
 In this project, I learned how to use Autodesk Fusion CAD because I don't want to use Blender (which I used to build the servo robot arm)
@@ -42,5 +42,21 @@ The most difficult part for me in this project was to think about a step by step
 
 My experience of 3D modelling on Blender I gathered from the first lockdown translated really well to Fusion. The parametric curve maths logic of FUsion made it so much easier for me to keep track of all the dimensions otherwise impossible or very frustrating on Blender which uses a polygon mesh logic. This project took me 4 weeks to develop which would have taken months on Blender (the servo robot arm took me over 6 months).
 
+Testing results:
+1° of play but sturdy and precise
+Kp = 150.0;  Ki = 5.0;  Kd = 10.0;
 
-Testing and assembly guide soon
+<img width="512" height="300" alt="image" src="https://github.com/user-attachments/assets/1094e41a-74ed-4cd4-a450-fe19fabad559" />
+
+No load, from O°(down), then 90°(horizontal) then 180°(up), 8s of delay between command changes,
+~1s of response time. 
+
+
+<img width="512" height="300" alt="image" src="https://github.com/user-attachments/assets/35fc7fde-bbb3-4759-8152-c92e2d6c159a" />
+Load of 1.2kg 13cm (torque of 1.56Nm) from the rotation center, from O°(down), then 90°(horizontal) then 180°(up), 8s of delay between command changes
+Struggles to raise the load to 90°
+
+Increasing the load to 1.3kg (torque of 1.69Nm) renders the reduction system unable to lift the load to 90°.
+
+Knowing that the rated torque of the stepper motor (42shdc3025-24b) is 0.32Nm, the reduction system efficiency is 1.56/(0.32*8)=0.66=>66%.
+I could improve by adjusting tolerances on contact areas, I feel significant resistance/friction when backdriving it.
